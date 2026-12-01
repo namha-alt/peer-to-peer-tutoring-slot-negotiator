@@ -1,12 +1,14 @@
 {
   "name": "peer-to-peer-tutoring-slot-negotiator",
   "version": "1.0.0",
-  "description": "Fullstack Peer-to-Peer Tutoring Slot Negotiator with Express, MongoDB & Vanilla Frontend",
-  "main": "backend/index.js",
+  "description": "Fullstack Peer-to-Peer Tutoring Slot Negotiator organized into CE1, CE2, and React FE",
+  "main": "CE2/index.js",
   "scripts": {
-    "build": "cd backend && npm install",
-    "start": "cd backend && npm start",
-    "dev": "cd backend && npm run dev"
+    "build": "cd CE2 && npm install",
+    "start": "cd CE2 && npm start",
+    "dev": "cd CE2 && npm run dev",
+    "dev:fe": "cd FE && npm run dev",
+    "build:fe": "cd FE && npm run build"
   },
   "engines": {
     "node": ">=18.0.0"
