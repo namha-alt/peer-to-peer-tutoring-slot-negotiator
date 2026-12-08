@@ -50,7 +50,21 @@ An educational full-stack scheduling and slot-negotiation platform connecting pe
 
 ```text
 peer-to-peer-tutoring-slot-negotiator/
-├── backend/                         # REST API Server (Node.js, Express, MongoDB)
+├── CE1/                             # Continuous Evaluation 1: Vanilla HTML, CSS, JS + Storage API
+│   ├── css/
+│   │   └── style.css                # Custom design system, color tokens, and calendar grid
+│   ├── js/
+│   │   ├── auth.js                  # Authentication logic and session controller
+│   │   ├── data.js                  # Client datastore and localStorage API
+│   │   ├── student.js               # Student calendar, booking modal, and status tracker
+│   │   ├── tutor.js                 # Tutor availability scheduler and request review
+│   │   └── toast.js                 # Toast notification system
+│   ├── index.html                   # Modern landing page
+│   ├── login.html                   # Login and registration portal
+│   ├── student.html                 # Student dashboard interface
+│   └── tutor.html                   # Tutor dashboard interface
+│
+├── CE2/                             # Continuous Evaluation 2: MVC Backend (Node.js, Express, MongoDB)
 │   ├── config/
 │   │   └── db.js                    # Mongoose database connection with environment fallback
 │   ├── controllers/
@@ -75,19 +89,19 @@ peer-to-peer-tutoring-slot-negotiator/
 │   ├── index.js                     # Express server entry point (serves API and frontend)
 │   └── package.json                 # Backend dependencies and scripts
 │
-├── frontend/                        # Client-Side Application (HTML5, Vanilla CSS, JS)
-│   ├── css/
-│   │   └── style.css                # Custom design system, color tokens, and calendar grid
-│   ├── js/
-│   │   ├── auth.js                  # Authentication logic and session controller
-│   │   ├── data.js                  # Client datastore and local state manager
-│   │   ├── student.js               # Student calendar, booking modal, and status tracker
-│   │   ├── tutor.js                 # Tutor availability scheduler and request review
-│   │   └── toast.js                 # Toast notification system
-│   ├── index.html                   # Modern landing page
-│   ├── login.html                   # Login and registration portal
-│   ├── student.html                 # Student dashboard interface
-│   └── tutor.html                   # Tutor dashboard interface
+├── FE/                              # React Frontend Project (Vite + React + React Router)
+│   ├── src/
+│   │   ├── components/              # Navbar, WeeklyCalendar, BookingModal
+│   │   ├── context/                 # AuthContext and ToastContext
+│   │   ├── pages/                   # LandingPage, LoginPage, StudentDashboard, TutorDashboard
+│   │   ├── services/                # REST API client and localStorage offline fallback
+│   │   ├── styles/                  # Design tokens and responsive calendar CSS
+│   │   ├── utils/                   # Date and week range helpers
+│   │   ├── App.jsx                  # Router and role-protected routes
+│   │   └── main.jsx                 # React root mount
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js               # Vite config with /api proxy to CE2 backend
 │
 ├── screenshots/                     # Application screenshots for documentation
 │   ├── landing.png
@@ -95,7 +109,7 @@ peer-to-peer-tutoring-slot-negotiator/
 │   ├── student_dashboard.png
 │   └── tutor_dashboard.png
 │
-├── package.json                     # Root package configuration for cloud platforms
+├── package.json                     # Root package configuration
 ├── .gitignore                       # Git exclusion rules
 └── README.md                        # Project documentation
 ```
@@ -106,10 +120,9 @@ peer-to-peer-tutoring-slot-negotiator/
 
 | Layer | Technologies Used |
 | :--- | :--- |
-| Frontend UI | HTML5 Semantic Markup, Vanilla CSS3 (Custom Design Tokens, Flexbox, Grid), JavaScript (ES6+) |
-| Frontend Storage | Browser LocalStorage (Phase 1 / CA-1 offline-first storage) |
-| Backend Runtime | Node.js (version 18 or higher) |
-| Backend Framework | Express.js 4.x with Modular Routers |
+| CE1 Frontend | HTML5 Semantic Markup, Vanilla CSS3, JavaScript (ES6+), LocalStorage API |
+| FE React App | React 19, Vite, React Router DOM, Context API, Fetch REST Client |
+| CE2 Backend | Node.js (version 18+), Express.js 4.x (MVC Architecture with Modular Routers) |
 | Database | MongoDB with Mongoose 8.x ODM |
 | Security and Auth | JSON Web Tokens (jsonwebtoken), Password Hashing (bcryptjs), CORS (cors), Environment Config (dotenv) |
 | Deployment | Render Web Service (unified backend and frontend static hosting) |
@@ -153,7 +166,8 @@ Base URL: `http://localhost:5000` (Local) or `https://slot-sync-a9dy.onrender.co
 | Method | Endpoint | Access | Description |
 | :--- | :--- | :--- | :--- |
 | GET | `/api/users/tutors` | Public | Discover tutors with subject filtering |
-| PATCH | `/api/users/capacity` | Private (Tutor) | Update maximum student capacity per slot |
+| PUT | `/api/users/tutor/capacity` | Private (Tutor) | Update maximum student capacity per slot |
+| GET | `/api/users/stats` | Private | Retrieve dashboard metrics and teaching/learning stats |
 
 ---
 
@@ -171,7 +185,7 @@ cd peer-to-peer-tutoring-slot-negotiator
 ```
 
 ### 2. Configure Environment
-Create a `.env` file inside the `backend` folder:
+Create a `.env` file inside the `CE2` folder:
 ```env
 PORT=5000
 MONGODB_URI=mongodb://127.0.0.1:27017/slotsync_db
@@ -179,23 +193,23 @@ JWT_SECRET=slotsync_super_secret_jwt_key_2026_express_mongo
 NODE_ENV=development
 ```
 
-### 3. Install Dependencies
+### 3. Install and Start CE2 Backend
 ```bash
-cd backend
+cd CE2
 npm install
-```
-
-### 4. Start the Application
-```bash
 npm run dev
 ```
-For production run:
+
+### 4. Install and Start React FE
+In a separate terminal:
 ```bash
-npm start
+cd FE
+npm install
+npm run dev
 ```
 
 ### 5. Access the Web Application
-Open `http://localhost:5000` in your browser. The Express server automatically serves the frontend static client while simultaneously handling all REST API calls under `/api`.
+Open `http://localhost:5173` for the React FE development server (which proxies `/api` requests to the CE2 backend on port `5000`), or open `http://localhost:5000` directly.
 
 ---
 
@@ -207,8 +221,8 @@ The application is structured for single-service full-stack deployment on Render
 1. Create a new Web Service on Render and connect this repository.
 2. Set the following build and start parameters:
    - Environment: `Node`
-   - Build Command: `cd backend && npm install`
-   - Start Command: `cd backend && node index.js`
+   - Build Command: `cd FE && npm install && npm run build && cd ../CE2 && npm install`
+   - Start Command: `cd CE2 && node index.js`
 3. Add the required Environment Variables in the Render dashboard:
    - `MONGODB_URI`: Your MongoDB Atlas connection URI (`mongodb+srv://...`)
    - `JWT_SECRET`: A secure random secret string
@@ -235,9 +249,9 @@ The application is structured for single-service full-stack deployment on Render
 
 | Contributor | GitHub | Role | Key Contributions |
 | :--- | :--- | :--- | :--- |
-| Namha | [@namha-alt](https://github.com/namha-alt) | Lead and Full-Stack Architect | Project architecture, authentication module, JWT authorization guards, Mongoose DB connection, auth routes, and error handling. |
-| Sukdev Bansal | [@Sukh-1705](https://github.com/Sukh-1705) | Frontend Engineer and UI/UX | Design system tokens, landing page, student dashboard, tutor search and subject filters, booking request modal, UI polish, and documentation. |
-| Rudar | [@Rudar-teach](https://github.com/Rudar-teach) | Backend and Features Engineer | Tutor dashboard and calendar grid, slot persistence, Slot and Booking Mongoose models, slot controller, and booking negotiation API. |
+| Namha | [@namha-alt](https://github.com/namha-alt) | Lead and Full-Stack Architect | Repository structure (CE1/CE2/FE), JWT guards, Mongoose DB connection, React API client, AuthContext, LoginPage, and protected routing. |
+| Sukdev Bansal | [@Sukh-1705](https://github.com/Sukh-1705) | Frontend Engineer and UI/UX | Design tokens, CE1 vanilla UI, FE Vite scaffold, ToastContext, Navbar, LandingPage, StudentDashboard React conversion, and README documentation. |
+| Rudar | [@Rudar-teach](https://github.com/Rudar-teach) | Backend and Features Engineer | CE2 Slot and Booking MVC controllers, attachment metadata API, FE date utilities, localStorage fallback, WeeklyCalendar, BookingModal, and TutorDashboard. |
 
 ---
 
