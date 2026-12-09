@@ -5,9 +5,24 @@
 [![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose%208-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![Live Deployment](https://img.shields.io/badge/Live_Demo-Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)](https://peer-tutoring-fullstack.onrender.com)
+[![Backend API](https://img.shields.io/badge/Backend_API-Online-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://peer-tutoring-fullstack.onrender.com/api/system/health)
 [![Postman](https://img.shields.io/badge/Postman-REST%20API-FF6C37?style=for-the-badge&logo=postman&logoColor=white)](https://www.postman.com/)
 
 An educational full-stack scheduling and slot-negotiation platform connecting peer tutors and students. The application eliminates scheduling friction, prevents double-booking, enforces fairness limits, allows students to attach study topics and reference materials, and provides tutors full approval control over incoming requests.
+
+---
+
+## Live Deployment Links
+
+| Service | Live URL | Description |
+| :--- | :--- | :--- |
+| **Live Demo (Frontend Web App)** | [https://peer-tutoring-fullstack.onrender.com](https://peer-tutoring-fullstack.onrender.com) | Live React application hosted on Render |
+| **Deployed Backend API (Health Check)** | [https://peer-tutoring-fullstack.onrender.com/api/system/health](https://peer-tutoring-fullstack.onrender.com/api/system/health) | Live Express + MongoDB Atlas server status |
+
+### Public Backend Endpoints for Quick Verification
+- **Server & Database Health:** [https://peer-tutoring-fullstack.onrender.com/api/system/health](https://peer-tutoring-fullstack.onrender.com/api/system/health)
+- **Available Tutoring Slots (`GET`):** [https://peer-tutoring-fullstack.onrender.com/api/slots/available](https://peer-tutoring-fullstack.onrender.com/api/slots/available)
+- **Registered Tutors (`GET`):** [https://peer-tutoring-fullstack.onrender.com/api/users/tutors](https://peer-tutoring-fullstack.onrender.com/api/users/tutors)
 
 ---
 
