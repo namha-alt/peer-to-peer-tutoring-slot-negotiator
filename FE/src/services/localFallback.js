@@ -1,3 +1,5 @@
+import { getLocalDateStr } from '../utils/dateUtils';
+
 const STORAGE_KEY = 'SlotSync_data';
 const SESSION_KEY = 'SlotSync_session';
 
@@ -260,7 +262,7 @@ export const localFallbackApi = {
   toggleSlot(date, startHour) {
     const session = getActiveUser();
     const data = getDb();
-    const todayStr = new Date().toISOString().split('T')[0];
+    const todayStr = getLocalDateStr();
     if (date < todayStr) throw new Error('Cannot set availability for past dates');
 
     const idx = data.slots.findIndex(
@@ -319,7 +321,7 @@ export const localFallbackApi = {
     const slot = data.slots.find((s) => s.id === slotId);
     if (!slot) throw new Error('Slot not found');
 
-    const todayStr = new Date().toISOString().split('T')[0];
+    const todayStr = getLocalDateStr();
     if (date < todayStr) throw new Error('Cannot book slots for past dates');
 
     const tutor = data.users.find((u) => u.id === slot.tutorId);

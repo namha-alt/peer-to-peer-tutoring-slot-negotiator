@@ -127,7 +127,7 @@ exports.getUserStats = async (req, res, next) => {
           hoursLearned: confirmedBookingsCount,
           attendance: '100%',
           activeRequests: activeRequestsCount,
-          weeklyLimit: 3
+          weeklyLimit: 5
         }
       });
     }

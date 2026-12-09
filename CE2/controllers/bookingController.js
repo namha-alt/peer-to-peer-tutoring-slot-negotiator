@@ -1,6 +1,7 @@
 const Booking = require('../model/Booking');
 const Slot = require('../model/Slot');
 const User = require('../model/User');
+const { getLocalDateStr } = require('../utils/dateUtils');
 
 function intervalsOverlap(startA, endA, startB, endB) {
   return startA < endB && endA > startB;
@@ -29,8 +30,15 @@ exports.createBooking = async (req, res, next) => {
       });
     }
 
-    // Check if slot date is before today
-    const todayStr = new Date().toISOString().split('T')[0];
+    // Check if slot date matches and is not before today
+    if (slot.date && slot.date !== date) {
+      return res.status(400).json({
+        success: false,
+        message: 'Requested date does not match the selected slot'
+      });
+    }
+
+    const todayStr = getLocalDateStr();
     if (date < todayStr) {
       return res.status(400).json({
         success: false,
@@ -203,16 +211,25 @@ exports.updateBookingStatus = async (req, res, next) => {
       });
     }
 
-    let booking = await Booking.findById(req.params.id);
-    if (!booking) {
-      // Fallback: if bookingId is empty or from previous run, find the latest pending booking
-      booking = await Booking.findOne({ status: 'pending' }).sort({ createdAt: -1 });
-    }
-
+    const booking = await Booking.findById(req.params.id);
     if (!booking) {
       return res.status(404).json({
         success: false,
-        message: 'No pending booking found to update'
+        message: 'Booking not found'
+      });
+    }
+
+    if (booking.tutorId.toString() !== req.user._id.toString()) {
+      return res.status(403).json({
+        success: false,
+        message: 'You are not authorized to update this booking'
+      });
+    }
+
+    if (booking.status !== 'pending') {
+      return res.status(400).json({
+        success: false,
+        message: `Booking has already been ${booking.status}`
       });
     }
 

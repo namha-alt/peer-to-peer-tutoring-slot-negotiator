@@ -1,6 +1,7 @@
 const Slot = require('../model/Slot');
 const Booking = require('../model/Booking');
 const User = require('../model/User');
+const { getLocalDateStr } = require('../utils/dateUtils');
 
 // @desc    Get all available slots for student calendar view
 // @route   GET /api/slots/available
@@ -106,8 +107,8 @@ exports.toggleSlot = async (req, res, next) => {
       });
     }
 
-    // Only reject dates that are strictly before today's date
-    const todayStr = new Date().toISOString().split('T')[0];
+    // Only reject dates that are strictly before today's local date
+    const todayStr = getLocalDateStr();
     if (date < todayStr) {
       return res.status(400).json({
         success: false,
