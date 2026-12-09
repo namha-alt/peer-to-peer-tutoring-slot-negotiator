@@ -4,7 +4,7 @@
   "description": "Fullstack Peer-to-Peer Tutoring Slot Negotiator organized into CE1, CE2, and React FE",
   "main": "CE2/index.js",
   "scripts": {
-    "build": "cd FE && npm install && npm run build && cd ../CE2 && npm install",
+    "build": "cd FE && npm install --include=dev && npm run build && cd ../CE2 && npm install",
     "start": "cd CE2 && npm start",
     "dev": "cd CE2 && npm run dev",
     "dev:fe": "cd FE && npm run dev",
